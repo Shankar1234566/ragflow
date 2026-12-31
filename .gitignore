@@ -1,0 +1,227 @@
+# Secrets and local environment configuration
+*.key
+*.crt
+*.expired
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+/docker/prometheus/secrets/*
+!/docker/prometheus/secrets/.gitkeep
+
+# IDE and local agent tooling
+.idea/
+.vscode/
+.vscode-test
+.cursor/settings.json
+.trae/
+.emdash/
+.opencode/
+.claude/
+.claude/settings.local.json
+.omc/
+.omx/
+.marscode/
+.codebuddy/
+.run/
+.lh/
+.tern-port
+
+# OS and temporary files
+.DS_Store
+backup
+*huqie.txt
+# Hash-like temporary filenames
+*[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*
+
+# Logs and runtime artifacts
+/logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+# Node.js diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+pids
+*.pid
+*.seed
+*.pid.lock
+/flask_session
+api/flask_session
+
+# Docker runtime data and local scripts
+docker/ragflow-logs/
+docker/data
+docker/oceanbase/conf
+docker/oceanbase/data
+docker/seekdb
+docker/launch_backend_service_windows.sh
+# Codex app-server binary and archive downloaded by docker/codex/download_deps.py
+docker/codex/codex-app-server
+docker/codex/*.tar.gz
+# Codex container runtime home mount
+docker/codex-home/
+
+# Python environments, caches and packaging outputs
+__pycache__/
+venv/
+.venv
+.hypothesis
+ragflow.egg-info/
+ragflow_cli.egg-info
+sdk/python/ragflow.egg-info/
+sdk/python/ragflow_sdk.egg-info/
+sdk/python/build/
+sdk/python/dist/
+
+# Generated parser resources and tools
+hudet/
+cv/
+layout_app.py
+*.trie
+
+# Downloaded dependencies and model resources
+libssl*.deb
+tika-server*.jar*
+cl100k_base.tiktoken
+chrome*
+huggingface.co/
+nltk_data/
+uv-x86_64*.tar.gz
+uv-aarch64*.tar.gz
+uv-aarch64-unknown-linux-gnu.tar.gz
+office_oxide*.tar.gz
+pdf_oxide*.tar.gz
+# Native libraries and OCR font downloaded by the dependency scripts
+deps/*.zip
+deps/NotoSansCJKsc-VF.ttf*
+deps/native-*.tar.gz
+deps/*.tar.gz
+ragflow_deps/
+# DeepDoc weights and Hugging Face download cache
+internal/rag/res/deepdoc/
+rag/res/
+# Models staged for EE DeepDoc Docker images
+deepdoc_ee_models/
+# Downloaded analyzer resource tree (find_resource_tree and desktop/stage-resources.sh)
+/resource/
+
+# Go, C++ and Rust build outputs and caches
+bin/*
+!bin/.gitkeep
+/ragflow_server
+gomod_cache
+build/
+debug/
+target/
+/target
+**/*.rs.bk
+*.pdb
+internal/binding/cpp/build/
+internal/binding/cpp/cmake-build-release/
+internal/binding/cpp/cmake-build-debug/
+internal/cpp/cmake-build-release
+.ee-darwin-stdcpp-shim/
+# Tools built with go build ./tools/<name>/
+/benchmark
+/strategy_rsi
+/mode8verify
+# Cargo.lock is excluded for libraries and tracked for the desktop application.
+Cargo.lock
+!desktop/src-tauri/Cargo.lock
+
+# Node dependencies and packaging outputs
+node_modules/
+jspm_packages/
+web_modules/
+bower_components
+*.tgz
+.yarn-integrity
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Frontend build outputs
+build/Release
+.next
+out
+.nuxt
+dist
+.vuepress/dist
+.docusaurus
+.svelte-kit
+.serverless/
+.webpack/
+.fusebox/
+web/dist-desktop/
+# Frontend bundle copied next to its go:embed directive by build.sh --desktop
+internal/webui/dist/
+
+# Frontend tooling caches
+*.tsbuildinfo
+.npm
+.eslintcache
+.stylelintcache
+.grunt
+.lock-wscript
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+.node_repl_history
+.cache
+.cache/
+.parcel-cache
+.temp
+.vite-cache/
+.dynamodb/
+
+# Test coverage
+lib-cov
+coverage
+*.lcov
+.nyc_output
+
+# Parser test fixtures and local test tools
+internal/deepdoc/parser/pdf/testdata/
+internal/deepdoc/parser/pdf/tools-py/
+internal/deepdoc/parser/docx/testdata/
+internal/deepdoc/parser/docx/tool/
+# External fixtures fetched by scripts/fetch_deepdoc_testdata.sh
+internal/deepdoc/native/testdata
+internal/ingestion/task/tool/generate_dataflow_golden.py
+internal/ingestion/task/tool/README.md
+parity/
+
+# Local working notes and benchmark artifacts
+tasks/*.md
+outputs/
+tools/benchmark/qa_benchmark_conf_mode8_10.json
+
+# Desktop dependencies and bundle products
+desktop/node_modules/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+# Engine binary staged by desktop/stage-sidecar.sh
+desktop/src-tauri/binaries/
+# Engine resources staged for the desktop bundle
+desktop/src-tauri/resource/
+desktop/src-tauri/conf/
+desktop/src-tauri/deepdoc/
+desktop/src-tauri/deps/
+desktop/src-tauri/.resource-stamp
+# Icons regenerated from desktop/app-icon.png by desktop/build.sh
+desktop/src-tauri/icons/
+
+node_modules/
+dist/
+build/
+.env
+__pycache__/
+.venv/

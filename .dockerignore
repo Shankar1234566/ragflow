@@ -1,0 +1,133 @@
+# Git files (keep .git for version detection in Dockerfile)
+**/.gitignore
+**/.gitattributes
+
+# IDE and editor files
+**/.idea/
+**/.vscode/
+**/.marscode/
+**/.DS_Store
+**/*.swp
+**/*.swo
+.idea/
+.vscode/
+.cursor/
+.trae/
+.DS_Store
+
+# Local configuration and secrets
+**/.env.local
+**/.env.*.local
+**/*.local.json
+docker/.env
+
+# Python environments and artifacts
+**/__pycache__
+**/*.py[cod]
+**/*$py.class
+**/*.so
+**/.Python
+**/*.egg-info/
+**/*.egg
+**/.tox/
+**/.venv/
+**/venv/
+**/ENV/
+**/env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Frontend dependencies, build outputs and caches
+**/node_modules/
+**/web/node_modules/
+web/node_modules/
+**/web/dist/
+web/dist/
+**/web/.next/
+**/web/out/
+**/.npm/
+**/.yarn/
+**/.pnpm-store/
+
+# Build outputs and dependency caches
+**/dist/
+**/build/
+**/cmake-build-*/
+**/.cache/
+/bin/
+/gomod_cache/
+target/
+internal/binding/cpp/build/
+internal/binding/cpp/cmake-build-release/
+internal/binding/cpp/cmake-build-debug/
+
+# The main Dockerfile mounts downloaded dependencies from
+# infiniflow/ragflow_deps:latest. Build that image separately from deps/.
+# Keep tools/scripts available to build.sh for native_lib_version.sh and
+# dependency download instructions.
+deps/*
+
+# Local model backups and superseded exports
+deepdoc_ee_models/.bak*/
+deepdoc_ee_models/.superseded*/
+
+# Logs and runtime artifacts
+**/*.log
+**/logs/
+logs/
+*.log
+**/*.pid
+**/*.seed
+**/*.pid.lock
+docker/ragflow-logs/
+
+# Docker runtime data
+docker/data/
+docker/oceanbase/
+docker/seekdb/
+
+# Temporary and backup files
+**/tmp/
+**/temp/
+**/*.tmp
+**/*.backup
+**/*.bak
+**/*~
+
+# Tests and coverage artifacts
+**/test/
+**/tests/
+**/*.test.py
+**/sdk/python/test/
+**/test/testcases/
+**/test_*.py
+**/.pytest_cache/
+**/.coverage
+**/htmlcov/
+.pytest_cache/
+coverage/
+htmlcov/
+.coverage
+.hypothesis/
+.nox/
+
+# CI/CD and deployment files
+**/.github/
+**/.gitlab-ci.yml
+**/.jenkins/
+**/pulumi_ragflow/
+**/Pulumi.yaml
+**/k8s/
+
+# Development scripts
+**/build_*.sh
+!build_ee.sh
+**/*.patch
+
+# Docker configuration required by the build
+!**/docker/service_conf.yaml.template
+!**/docker/nginx/*.conf
